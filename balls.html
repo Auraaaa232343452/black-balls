@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Simple Question</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        #question-container {
+            margin-bottom: 20px;
+        }
+        #answer-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="question-container">
+        <h1>Vro do you love black balls?</h1>
+        <button onclick="showAnswer('yes')">Yes</button>
+        <button onclick="showAnswer('no')">No</button>
+    </div>
+
+    <div id="answer-container">
+        <h2 id="answer-text"></h2>
+        <img id="answer-image" src="" alt="Answer image">
+    </div>
+
+    <script>
+        function showAnswer(answer) {
+            const questionContainer = document.getElementById('question-container');
+            const answerContainer = document.getElementById('answer-container');
+            const answerText = document.getElementById('answer-text');
+            const answerImage = document.getElementById('answer-image');
+
+            questionContainer.style.display = 'none';
+            answerContainer.style.display = 'flex';
+
+            if (answer === 'no') {
+                answerText.textContent = "not enough evidance.";
+                answerImage.src = "https://tenor.com/view/dexter-doakes-staring-suspicious-memes-gif-9038143639402170425"; // Example GIF
+            } else {
+                answerText.textContent = "what....";
+                answerImage.src = "https://tenor.com/view/death-note-kira-light-anime-gif-22099388"; // Example GIF
+            }
+        }
+    </script>
+
+</body>
+</html>
